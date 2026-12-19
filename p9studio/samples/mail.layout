@@ -1,0 +1,14 @@
+# p9studio layout:  kind name x y w h [key=value ...]
+# negative x/y count from the right/bottom edge;
+# w/h <= 0 stretch to that distance from the right/bottom edge.
+window Mail 660 420 theme=dark.theme
+
+panel  bar          0    0    0   40 border=bottom
+button compose      8    8   88   24 text=Compose style=primary
+button reply      104    8   64   24 text=Reply
+button delete     176    8   64   24 text=Delete
+field  search     252    8 -132   24 hint='Search mail'
+check  unread    -120    8  112   24 text='Unread only'
+list   inbox        8   48   -8  -32 items=@mail.items cols=22,170,0,84
+panel  foot         0  -24    0    0 border=top
+label  status       8  -24   -8    0 text=Ready colour=dim

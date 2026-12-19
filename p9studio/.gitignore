@@ -1,0 +1,6 @@
+bin/
+samples/*.c
+!samples/*_handlers.c
+samples/mail
+*.o
+*.bit
