@@ -1,0 +1,55 @@
+#!/bin/sh
+# p9studio: design a Plan 9 window as a text file, watch it live, get a C program.
+#
+#	p9studio edit  file.layout		open the live studio (edit the file in any editor; it reloads)
+#	p9studio gen   file.layout		write file.c and file_handlers.c next to it
+#	p9studio build file.layout		gen + compile -> ./file next to it
+#	p9studio run   file.layout		build + run
+#	p9studio shot  file.layout out.png [widget]	render to a PNG (widget: show it selected, edit mode)
+set -e
+: "${PLAN9:=/usr/local/plan9}"
+export PLAN9
+PATH=$PATH:$PLAN9/bin
+export PATH
+here=$(cd "$(dirname "$0")" && pwd)
+bin=$here/bin
+
+need() {	# rebuild the studio and runtime when sources are newer
+	mkdir -p "$bin"
+	if [ ! -x "$bin/studio" ] || [ -n "$(find "$here/ui.c" "$here/ui.h" "$here/studio.c" -newer "$bin/studio")" ]; then
+		(cd "$bin" && 9c -I"$here" "$here/ui.c" "$here/studio.c" && 9l -o studio studio.o ui.o)
+	fi
+}
+
+[ $# -ge 2 ] || { sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 1; }
+cmd=$1
+layout=$2
+dir=$(cd "$(dirname "$layout")" && pwd)
+name=$(basename "$layout" .layout)
+need
+
+case $cmd in
+edit)
+	exec "$bin/studio" "$layout"
+	;;
+gen)
+	exec "$bin/studio" -g "$layout"
+	;;
+build|run)
+	"$bin/studio" -g "$layout"
+	(cd "$dir" && 9c -I"$here" "$name.c" "${name}_handlers.c" && 9l -o "$name" "$name.o" "${name}_handlers.o" "$bin/ui.o" && rm -f "$name.o" "${name}_handlers.o")
+	echo "built $dir/$name"
+	if [ "$cmd" = run ]; then exec "$dir/$name"; fi
+	;;
+shot)
+	out=${3:?usage: p9studio shot file.layout out.png [widget]}
+	tmp=$(mktemp)
+	if [ -n "$4" ]; then "$bin/studio" -s "$tmp" -S "$4" "$layout"; else "$bin/studio" -s "$tmp" "$layout"; fi
+	topng <"$tmp" >"$out"
+	rm -f "$tmp"
+	;;
+*)
+	echo "p9studio: unknown command $cmd" >&2
+	exit 1
+	;;
+esac

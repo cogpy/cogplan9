@@ -1,0 +1,14 @@
+# p9studio theme: key value. Colours are #RRGGBB.
+bg         #1E1F22
+text       #E6E6E6
+dim        #8A8D93
+panel      #2B2D31
+border     #45484F
+field      #26282C
+accent     #4C8DF6
+accenttext #FFFFFF
+select     #34507A
+hover      #34373D
+radius     4
+font       /mnt/font/DejaVuSans/10a/font
+bold       /mnt/font/DejaVuSans-Bold/10a/font

@@ -1,0 +1,14 @@
+# the classic Plan 9 pastel look
+bg         #FFFFEA
+text       #000000
+dim        #808060
+panel      #EAFFFF
+border     #8888CC
+field      #FFFFFF
+accent     #4466AA
+accenttext #FFFFFF
+select     #EEEE9E
+hover      #F4F4D0
+radius     2
+font       /mnt/font/DejaVuSans/10a/font
+bold       /mnt/font/DejaVuSans-Bold/10a/font
